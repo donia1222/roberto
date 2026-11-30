@@ -1285,8 +1285,10 @@ body.dark-mode .lp{box-shadow:0 30px 60px -26px rgba(0,0,0,.75),0 0 0 1px rgba(2
 @media(prefers-reduced-motion:reduce){.lp{transition:none;}}
 </style>
 
-<!-- NEXT.JS (23/11/2026): encima de Referenzen, a petición suya. -->
-<section class="nx-section" aria-label="Next.js">
+<!-- NEXT.JS (23/11/2026): encima de Referenzen, a petición suya.
+     30/11/2026: OCULTO (display:none) a petición suya — el fondo oscuro no le gustaba
+     justo encima de «Letzte Beispiele». El código se queda por si se quiere recuperar. -->
+<section class="nx-section" aria-label="Next.js" style="display:none">
     <div class="container">
         <!-- 23/11/2026 · NEXT.JS: banner propio (sin imágenes de internet). La malla se monta sola en forma
              de página web y las letras se dibujan; empieza al entrar en pantalla (JS del final del bloque). -->
@@ -1319,6 +1321,62 @@ body.dark-mode .lp{box-shadow:0 30px 60px -26px rgba(0,0,0,.75),0 0 0 1px rgba(2
         </div>
     </div>
 </section>
+
+<!-- LETZTE BEISPIELE (30/11/2026): 3 muestras en vivo (Coiffeur, Restaurant, Reinigung),
+     encima de Referenzen. Scroll lateral en el movil, fila alargada en el ordenador.
+     Capturas del heroe en img/beispiele/. Las demos viven en web.lweb.ch/muster-*. -->
+<section class="section be-section" id="beispiele" style="scroll-margin-top:90px;">
+    <div class="container">
+        <h3 class="be-etq"><span class="be-anio" data-i18n="be.neu">Neu</span><span data-i18n="be.title">Letzte Beispiele</span></h3>
+        <p class="be-sub" data-i18n="be.sub">Live-Muster, die wir zum Zeigen gebaut haben – anklicken und ansehen.</p>
+        <div class="be-row">
+            <a class="be-card" href="https://web.lweb.ch/muster-coiffeur/" target="_blank" rel="noopener" data-lw-event="be_coiffeur">
+                <span class="be-shot"><img src="img/beispiele/coiffeur.webp" alt="Coiffeur-Website – Beispiel von Lweb" loading="lazy" decoding="async" width="1100" height="618"></span>
+                <span class="be-meta"><span class="be-txt"><b data-i18n="be.coif">Coiffeur &amp; Beauty</b><small>Ihr Salon</small></span><span class="be-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></span>
+            </a>
+            <a class="be-card" href="https://web.lweb.ch/muster-restaurant/" target="_blank" rel="noopener" data-lw-event="be_restaurant">
+                <span class="be-shot"><img src="img/beispiele/restaurant.webp" alt="Restaurant-Website – Beispiel von Lweb" loading="lazy" decoding="async" width="1100" height="618"></span>
+                <span class="be-meta"><span class="be-txt"><b data-i18n="be.rest">Restaurant</b><small>Ristorante Marimonte</small></span><span class="be-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></span>
+            </a>
+            <a class="be-card" href="https://web.lweb.ch/muster-reinigung/" target="_blank" rel="noopener" data-lw-event="be_reinigung">
+                <span class="be-shot"><img src="img/beispiele/reinigung.webp" alt="Reinigungs-Website – Beispiel von Lweb" loading="lazy" decoding="async" width="1100" height="618"></span>
+                <span class="be-meta"><span class="be-txt"><b data-i18n="be.rein">Reinigung &amp; Hauswartung</b><small>Klaro Reinigung</small></span><span class="be-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></span>
+            </a>
+        </div>
+    </div>
+</section>
+<style>
+.be-section{padding-top:16px;padding-bottom:10px;}
+.be-etq{display:flex;align-items:center;gap:9px;margin:0;font:800 clamp(19px,2.2vw,25px)/1.1 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.02em;color:var(--pizarra,#475569);}
+.be-anio{color:var(--begonia,#fe6c75);}
+.be-sub{margin:9px 0 24px;font:500 15.5px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--gunpowder400,#6b7d99);max-width:60ch;}
+.be-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.be-card{display:block;border-radius:18px;overflow:hidden;background:var(--paper,#fff);text-decoration:none;
+  box-shadow:0 20px 44px -26px rgba(16,24,40,.42),0 0 0 1px rgba(16,24,40,.07);
+  transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s;}
+.be-card:hover{transform:translateY(-5px);box-shadow:0 30px 56px -24px rgba(16,24,40,.5),0 0 0 1px rgba(16,24,40,.1);}
+.be-shot{display:block;aspect-ratio:16/9;overflow:hidden;background:#0f1d2c;}
+.be-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s cubic-bezier(.22,1,.36,1);}
+.be-card:hover .be-shot img{transform:scale(1.04);}
+.be-meta{display:flex;align-items:center;gap:12px;padding:14px 16px 16px;}
+.be-txt{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.be-meta b{font:800 15.5px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--pizarra,#475569);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.be-meta small{font:600 12.5px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--gunpowder300,#92a2b8);}
+.be-go{margin-left:auto;flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(var(--acento-rgb),.1);color:var(--begonia400,#fe6c75);transition:background .2s,transform .2s,color .2s;}
+.be-card:hover .be-go{background:var(--begonia400,#fe6c75);color:#fff;transform:translateX(2px);}
+.be-go svg{width:17px;height:17px;}
+body.dark-mode .be-etq{color:#eef3f9;}
+body.dark-mode .be-card{background:#111c2b;box-shadow:0 24px 50px -26px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.07);}
+body.dark-mode .be-meta b{color:#eef3f9;}
+@media(max-width:760px){
+  .be-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;
+    margin:0 -16px;padding:4px 16px 12px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .be-row::-webkit-scrollbar{display:none;}
+  .be-card{flex:0 0 84%;scroll-snap-align:center;}
+}
+@media(prefers-reduced-motion:reduce){.be-card,.be-shot img{transition:none;}}
+</style>
 
 <section class="section clients-trust" id="referenzen" style="scroll-margin-top:90px;">
     <div class="container">
@@ -2958,18 +3016,18 @@ body.dark-mode .vn-card{border-color:#1e2d3d;background:#141d2b;}
                      <span class="mu-kick"><span data-i18n="mu.kick">Gratis-Muster</span></span>
                      <p class="mu-p" data-i18n="mu.text">Sagen Sie uns in fünf Minuten, …</p> -->
                 <h2 class="mu-h" data-i18n-html="mu.title">Wie könnte Ihre Website aussehen? <em>Wir zeigen es Ihnen – gratis.</em></h2>
-                <!-- EL VIDEO · 16/11/2026 — «Ihr Betrieb. Hier in der Region.»
-                     (lo hizo Roberto; original en ~/Desktop/Lweb-Video-Werbung).
-                     Es 4:5 y sirve igual en el ordenador y en el movil, asi que
-                     los dos data-* apuntan al mismo fichero. El de ayer
-                     («So entsteht Ihre Website», 16:9 + 4:5) sigue en video/ por
-                     si se quiere volver. No baja ni un byte hasta que el bloque
-                     esta cerca de la pantalla. -->
+                <!-- EL VIDEO · 30/11/2026 — «Vorher – Nachher» (lo generó Roberto).
+                     Ahora hay DOS orientaciones: 16:9 en el ordenador y 9:16
+                     (vertical) en el movil, cada uno con su poster. Los eligen
+                     los data-pc / data-movil segun 640 px (ver el script). El de
+                     antes («Ihr Betrieb. Hier in der Region.», 4:5) sigue en
+                     video/ por si se quiere volver. No baja ni un byte hasta que
+                     el bloque esta cerca de la pantalla. -->
                 <div class="mu-vid">
                     <video id="muVid" muted loop playsinline preload="none"
-                           aria-label="Ihr Betrieb. Hier in der Region. – Websites von Lweb"
-                           data-pc="video/lweb-betriebe-4x5.mp4" data-pc-poster="video/lweb-betriebe-4x5.jpg"
-                           data-movil="video/lweb-betriebe-4x5.mp4" data-movil-poster="video/lweb-betriebe-4x5.jpg"></video>
+                           aria-label="Vorher – Nachher: Websites von Lweb"
+                           data-pc="video/lweb-vorher-nachher-16x9.mp4" data-pc-poster="video/lweb-vorher-nachher-16x9.jpg"
+                           data-movil="video/lweb-vorher-nachher-9x16.mp4" data-movil-poster="video/lweb-vorher-nachher-9x16.jpg"></video>
                 </div>
                 <ul class="mu-pts">
                     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="mu.p1">Kostenlos und unverbindlich</span></li>
@@ -3004,25 +3062,20 @@ body.dark-mode .vn-card{border-color:#1e2d3d;background:#141d2b;}
     .mu-cta:hover{transform:translateY(-2px);box-shadow:0 22px 36px -14px rgba(254,108,117,.95);}
     .mu-cta:hover svg{transform:translateX(3px);}
     .mu-time{display:block;margin-top:12px;font-size:13px;color:rgba(255,255,255,.55);}
-    /* 23/11/2026: en el ordenador, texto a la izquierda y vídeo a la derecha (lo pidió él),
-       en vez de todo en una columna. En el móvil sigue igual. */
+    /* 30/11/2026: en el ordenador, una sola columna centrada con el vídeo 16:9
+       ocupando todo el ancho del bloque y el texto debajo (antes iba a la
+       derecha; no quedaba bien con el vídeo apaisado). En el móvil sigue igual. */
     @media (min-width:900px){
-      .mu-card{max-width:1060px;text-align:left;padding:52px 60px;}
-      .mu-txt{display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:64px;
-        grid-template-rows:1fr auto auto auto auto 1fr;
-        grid-template-areas:". vid" "h vid" "pts vid" "cta vid" "time vid" ". vid";}
-      .mu-card .mu-h{grid-area:h;margin:0 0 26px;font-size:clamp(34px,3.4vw,46px);}
-      .mu-vid{grid-area:vid;margin:0;max-width:none;width:360px;}
-      .mu-pts{grid-area:pts;flex-direction:column;align-items:flex-start;gap:12px;margin:0 0 30px;}
+      .mu-card{max-width:1040px;padding:52px 52px;}
+      .mu-card .mu-h{font-size:clamp(34px,3.4vw,46px);margin-bottom:26px;}
+      .mu-vid{max-width:none;margin:0 auto 30px;}  /* vídeo a todo el ancho del bloque */
       .mu-pts li{font-size:16px;}
-      .mu-cta{grid-area:cta;justify-self:start;}
-      .mu-time{grid-area:time;}
     }
-    /* el video: 4:5 en todas partes (16/11/2026). En el ordenador, estrecho
-       para que no ocupe toda la pantalla de alto. El hueco se reserva con
-       aspect-ratio para que la pagina no salte cuando carga. */
+    /* el video (30/11/2026): 16:9 en ordenador y tablet, 9:16 (vertical) en el
+       movil. El hueco se reserva con aspect-ratio para que la pagina no salte
+       cuando carga. */
     .mu-card .mu-h{margin-top:0;margin-bottom:24px;}   /* sin chip encima, el titulo abre la tarjeta */
-    .mu-vid{position:relative;margin:2px auto 26px;max-width:420px;aspect-ratio:4/5;border-radius:18px;overflow:hidden;
+    .mu-vid{position:relative;margin:2px auto 26px;max-width:560px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;
       background:#0a1020;box-shadow:0 30px 60px -28px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08);cursor:pointer;}
     .mu-vid video{display:block;width:100%;height:100%;object-fit:cover;}
     /* la herramienta, abierta encima de la página */
@@ -3041,7 +3094,7 @@ body.dark-mode .vn-card{border-color:#1e2d3d;background:#141d2b;}
       .mu-cta{display:flex;justify-content:center;width:100%;padding:16px 18px;}
       .mu-time{text-align:center;}
       .mu-pts{flex-direction:column;align-items:center;gap:8px;}
-      .mu-vid{max-width:none;border-radius:16px;margin-bottom:22px;}
+      .mu-vid{max-width:320px;aspect-ratio:9/16;border-radius:16px;margin-bottom:22px;}  /* vertical en el movil (30/11/2026) */
     }
     @media(prefers-reduced-motion:reduce){.mu-cta,.mu-cta svg{transition:none;}}
     </style>
@@ -5750,7 +5803,7 @@ function askFromList(q){
 </div>
 
 <!-- 23/11/2026: aviso de cookies quitado: la web ya no pone ninguna cookie (sin Meta Pixel ni Google Analytics). -->
-<script src="js/translations.js?v=202611240110"></script>
+<script src="js/translations.js?v=202611301200"></script>
 <script src="js/booking-modal.js?v=202608181346"></script>
 <script>
 /* Next.js: la animación arranca al entrar en pantalla (23/11/2026). */
