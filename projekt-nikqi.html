@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIKQI Badkultur &amp; Wärme – Projekt | Lweb Schweiz</title>
+<meta name="description" content="Website für NIKQI Badkultur &amp; Wärme in Sevelen: Badsanierung, Heizung und Wärmepumpen mit echter Projekt-Galerie, Prozess und Einsatzgebiet. Von Lweb Schweiz.">
+<link rel="canonical" href="https://www.lweb.ch/projekt-nikqi.html">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=202610170910">
+<style>
+/* ===================================================================
+   Página de proyecto — plantilla reutilizable (prefijo .pr-)
+   Estilo de la casa lweb.ch: blanco, sombras suaves, coral de marca,
+   check verde, filas de función con icono en cuadradito, botón oscuro
+   pizarra + coral. Sin reseñas ni cifras inventadas.
+   =================================================================== */
+.pr{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--gunpowder900,#0f1d2c);
+    background:#fff;-webkit-font-smoothing:antialiased;}
+.pr *{box-sizing:border-box;}
+.pr-wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+.pr-coral{color:var(--begonia400,#fe6c75);}
+
+/* ---- barra superior: header real del sitio (mismo que booking.html) ---- */
+.pr{padding-top:72px;}
+.header-inner{position:relative;}
+.header-title{display:flex;flex-direction:row;gap:5px;align-items:baseline;
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;}
+.header-title span:first-child{font-size:16px;font-weight:800;color:#0f1d2c;letter-spacing:-.02em;}
+.header-title .accent{font-size:16px;font-weight:800;color:var(--begonia400,#fe6c75);}
+@media(min-width:1025px){
+  .header-title{left:90px;transform:translateY(-50%);}
+  .header-title span:first-child{font-size:18px;}
+  .header-title .accent{font-size:18px;}
+}
+/* botón de volver idéntico al de booking.html: azul, visible también en móvil, flecha que se desliza al pasar */
+.header-back-desktop{display:flex!important;background:#cce8f7!important;color:#1a85b0!important;}
+.header-back-desktop svg{transition:transform .2s ease;}
+.header-back-desktop:hover{background:#8ecce8!important;}
+.header-back-desktop:hover svg{transform:translateX(-4px);}
+
+/* ---- héroe ---- */
+.pr-hero{padding:58px 0 24px;background:
+  radial-gradient(1100px 480px at 82% -12%,rgba(254,108,117,.08),transparent 60%),
+  linear-gradient(180deg,#fff,#fbfcfe);}
+.pr-hero-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:52px;align-items:center;}
+.pr-eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #ece9f0;
+  color:var(--gunpowder600,#3f4960);font-weight:700;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+  padding:7px 14px;border-radius:999px;box-shadow:0 4px 14px -8px rgba(15,29,44,.18);}
+.pr-eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--begonia400,#fe6c75);}
+.pr-client{margin:20px 0 0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gunpowder400,#6b7d99);}
+.pr-h1{margin:11px 0 0;font-weight:800;font-size:clamp(33px,4.5vw,54px);line-height:1.03;letter-spacing:-.025em;}
+.pr-h1 em{font-style:normal;color:var(--begonia400,#fe6c75);}
+.pr-lead{margin:21px 0 0;font-size:clamp(16px,1.5vw,18.5px);line-height:1.6;color:var(--gunpowder500,#51607a);max-width:30em;}
+.pr-cta-row{margin:28px 0 0;display:flex;flex-wrap:wrap;gap:12px;}
+.pr-btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;
+  padding:13px 21px;border-radius:14px;transition:transform .15s,box-shadow .15s,background .15s,border-color .15s;}
+.pr-btn svg{width:17px;height:17px;}
+.pr-btn--coral{background:var(--begonia400,#fe6c75);color:#fff;box-shadow:0 12px 26px -12px rgba(254,108,117,.85);}
+.pr-btn--coral:hover{transform:translateY(-2px);box-shadow:0 16px 32px -12px rgba(254,108,117,.95);}
+.pr-btn--dark{background:var(--pizarra,#475569);color:#fff;}
+.pr-btn--dark:hover{background:var(--gunpowder900,#0f1d2c);transform:translateY(-2px);}
+.pr-btn--ghost{background:#fff;color:var(--gunpowder800,#2a3347);border:1.5px solid #e3e9f1;}
+.pr-btn--ghost:hover{border-color:var(--gunpowder300,#8a9bb3);transform:translateY(-2px);}
+
+/* ---- mockups de dispositivo sobre panel suave ---- */
+.pr-stage{position:relative;padding:30px 30px 34px;border-radius:26px;
+  background:linear-gradient(160deg,#fff,#f4f7fb);border:1px solid #eef2f7;
+  box-shadow:0 40px 90px -46px rgba(15,29,44,.4);}
+/* 05/12/2026: sin el móvil al lado (no se veía bien); solo el navegador, en ordenador y en móvil. */
+.pr-devices{position:relative;}
+.pr-browser{border-radius:14px;overflow:hidden;background:#fff;
+  box-shadow:0 26px 54px -26px rgba(15,29,44,.45);border:1px solid #e9eef4;}
+.pr-browser-bar{display:flex;align-items:center;gap:7px;padding:10px 13px;background:#f3f6fa;border-bottom:1px solid #e9eef4;}
+.pr-browser-bar i{width:11px;height:11px;border-radius:50%;background:#d7dde6;display:inline-block;}
+.pr-browser-bar i:nth-child(1){background:#ff6058;}
+.pr-browser-bar i:nth-child(2){background:#ffbd2e;}
+.pr-browser-bar i:nth-child(3){background:#28c940;}
+.pr-browser-bar .pr-url{margin-left:11px;flex:1;background:#fff;border-radius:7px;padding:5px 12px;
+  font-size:12px;font-weight:600;color:var(--gunpowder400,#6b7d99);border:1px solid #e9eef4;}
+.pr-browser img{display:block;width:100%;height:auto;}
+.pr-phone{position:absolute;right:-14px;bottom:-18px;width:172px;border-radius:32px;background:#0f1d2c;
+  padding:8px;box-shadow:0 36px 64px -26px rgba(15,29,44,.6);border:1px solid #1d2a3b;}
+.pr-phone::before{content:"";position:absolute;top:17px;left:50%;transform:translateX(-50%);
+  width:44px;height:5px;border-radius:3px;background:#2a3850;z-index:2;}
+.pr-phone img{display:block;width:100%;height:320px;object-fit:cover;object-position:center 8%;border-radius:24px;}
+
+/* ---- franja de datos (chips bajo el héroe) ---- */
+.pr-facts-strip{margin:46px 0 0;display:flex;flex-wrap:wrap;gap:10px;}
+.pr-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #e9eef4;
+  border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:700;color:var(--gunpowder700,#424e65);
+  box-shadow:0 4px 14px -10px rgba(15,29,44,.25);}
+.pr-chip svg{width:15px;height:15px;color:var(--begonia400,#fe6c75);}
+
+/* ---- cuerpo a dos columnas ---- */
+.pr-body{padding:70px 0 20px;}
+.pr-body-grid{display:grid;grid-template-columns:1.35fr .9fr;gap:52px;align-items:start;}
+.pr-kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--begonia500,#e1545d);}
+.pr-h2{margin:10px 0 0;font-weight:800;font-size:clamp(25px,3vw,36px);line-height:1.08;letter-spacing:-.02em;}
+.pr-p{margin:18px 0 0;font-size:16.5px;line-height:1.72;color:var(--gunpowder500,#51607a);}
+.pr-p strong{color:var(--gunpowder900,#0f1d2c);font-weight:700;}
+
+/* filas de función con icono en cuadradito (estilo "Hecho a mano") */
+.pr-feats{margin:30px 0 0;display:grid;gap:4px;}
+.pr-feat{display:flex;gap:18px;align-items:flex-start;padding:18px 0;border-top:1px solid #eef2f7;}
+.pr-feat:first-child{border-top:none;padding-top:4px;}
+.pr-feat-ic{flex:none;width:46px;height:46px;border-radius:13px;background:#f4f7fb;border:1px solid #e9eef4;
+  display:grid;place-items:center;}
+.pr-feat-ic svg{width:22px;height:22px;color:var(--pizarra,#475569);}
+.pr-feat h4{margin:3px 0 0;font-size:18px;font-weight:800;letter-spacing:-.01em;}
+.pr-feat p{margin:7px 0 0;font-size:15px;line-height:1.6;color:var(--gunpowder500,#51607a);}
+
+/* lista "y además" con check verde */
+.pr-more{margin:34px 0 0;}
+.pr-more-h{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gunpowder400,#6b7d99);}
+.pr-list{margin:16px 0 0;list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;}
+.pr-list li{display:flex;gap:11px;align-items:flex-start;font-size:15.5px;line-height:1.45;color:var(--gunpowder700,#424e65);}
+.pr-check{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(77,211,91,.14);
+  display:grid;place-items:center;margin-top:1px;}
+.pr-check svg{width:13px;height:13px;color:#2fb23c;}
+@media(max-width:560px){.pr-list{grid-template-columns:1fr;}}
+
+/* ---- tarjeta de datos (steckbrief) — clara ---- */
+.pr-card{position:sticky;top:82px;background:#fff;border:1px solid #eef2f7;border-radius:22px;
+  padding:28px 26px;box-shadow:0 30px 70px -40px rgba(15,29,44,.4);}
+.pr-card h3{margin:0 0 4px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gunpowder900,#0f1d2c);}
+.pr-card .pr-card-sub{margin:0 0 16px;font-size:13px;color:var(--gunpowder400,#6b7d99);}
+.pr-card dl{margin:0;}
+.pr-card .pr-row{padding:14px 0;border-top:1px solid #eef2f7;}
+.pr-card dt{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--begonia500,#e1545d);}
+.pr-card dd{margin:6px 0 0;font-size:15px;line-height:1.45;color:var(--gunpowder800,#2a3347);font-weight:600;}
+.pr-tags{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:7px;}
+.pr-tags span{background:#f4f7fb;border:1px solid #e3e9f1;border-radius:8px;padding:5px 10px;
+  font-size:12.5px;font-weight:700;color:var(--gunpowder700,#424e65);}
+.pr-card .pr-card-cta{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;
+  text-decoration:none;font-weight:700;font-size:14.5px;color:#fff;background:var(--begonia400,#fe6c75);padding:12px;border-radius:13px;
+  box-shadow:0 12px 24px -12px rgba(254,108,117,.8);transition:transform .15s;}
+.pr-card .pr-card-cta:hover{transform:translateY(-2px);}
+.pr-card .pr-card-cta svg{width:15px;height:15px;}
+
+/* ---- captura grande (reservas) ---- */
+.pr-shot{padding:46px 0 10px;}
+.pr-shot-head{text-align:center;max-width:40em;margin:0 auto 26px;}
+.pr-shot-head .pr-kicker{display:block;}
+.pr-shot-head h2{margin:9px 0 0;font-weight:800;font-size:clamp(23px,2.8vw,32px);line-height:1.1;letter-spacing:-.02em;}
+.pr-shot-head p{margin:12px 0 0;font-size:16px;line-height:1.6;color:var(--gunpowder500,#51607a);}
+.pr-shot-frame{border-radius:18px;overflow:hidden;border:1px solid #e9eef4;
+  box-shadow:0 40px 90px -46px rgba(15,29,44,.42);}
+.pr-shot-frame .pr-browser-bar{background:#f3f6fa;}
+.pr-shot-frame img{display:block;width:100%;height:auto;}
+
+/* ---- CTA final (claro, botón oscuro) ---- */
+.pr-final{margin:66px 0 0;padding:70px 0 80px;background:
+  radial-gradient(900px 380px at 50% -20%,rgba(254,108,117,.09),transparent 60%),#fbfcfe;
+  border-top:1px solid #eef2f7;text-align:center;}
+.pr-final h2{margin:0;font-weight:800;font-size:clamp(27px,3.4vw,42px);line-height:1.08;letter-spacing:-.025em;}
+.pr-final p{margin:16px auto 0;font-size:17px;line-height:1.6;color:var(--gunpowder500,#51607a);max-width:34em;}
+.pr-final-row{margin:30px 0 0;display:flex;flex-wrap:wrap;gap:13px;justify-content:center;}
+
+/* ---- pie ---- */
+.pr-foot{padding:34px 0;background:#fff;border-top:1px solid #eef2f7;color:var(--gunpowder400,#6b7d99);font-size:13.5px;}
+.pr-foot-in{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:14px;
+  align-items:center;justify-content:space-between;}
+.pr-foot a{color:var(--gunpowder600,#3f4960);text-decoration:none;font-weight:600;}
+.pr-foot a:hover{color:var(--begonia400,#fe6c75);}
+.pr-foot nav{display:flex;gap:18px;flex-wrap:wrap;}
+
+@media(max-width:920px){
+  .pr-hero-grid{grid-template-columns:1fr;gap:64px;}
+  .pr-stage{padding:24px 24px 30px;}
+  .pr-phone{width:150px;}
+  .pr-phone img{height:272px;}
+  .pr-body-grid{grid-template-columns:1fr;gap:40px;}
+  .pr-card{position:static;}
+}
+@media(max-width:540px){
+  .pr-hero{padding:34px 0 12px;}
+  .pr-phone{width:128px;}
+  .pr-phone img{height:224px;}
+  .pr-body{padding:48px 0 10px;}
+}
+</style>
+</head>
+<body class="pr">
+<!-- Generada por ~/lweb-studio/proyectos/generar.py (05/12/2026) con projekt-cantina.html como molde.
+     Sin enlaces a la web del cliente: que nadie salga de lweb.ch. -->
+
+<!-- header real del sitio (como booking.html) -->
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html#referenzen" onclick="if(document.referrer.indexOf(location.origin)===0){event.preventDefault();history.back();}" class="header-icon-btn header-back-desktop" aria-label="Zurück">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </a>
+    <div class="header-title">
+      <span>NIKQI</span>
+      <span class="accent">Badkultur</span>
+    </div>
+    <div class="header-actions">
+      <a href="tel:+41793749032" class="header-icon-btn header-icon-btn--primary" aria-label="Anrufen">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- héroe -->
+<section class="pr-hero">
+  <div class="pr-wrap">
+    <div class="pr-hero-grid">
+      <div>
+        <span class="pr-eyebrow"><span class="dot"></span>Referenz · Handwerker-Website</span>
+        <p class="pr-client">NIKQI Badkultur · Sevelen</p>
+        <h1 class="pr-h1">Bäder und Heizungen, <em>die man sehen will</em>.</h1>
+        <p class="pr-lead">Für einen Spezialisten für Badsanierung, Heizung und Wärmepumpen: echte Baustellenfotos, klare Leistungen und eine Projekt-Galerie, die überzeugt.</p>
+        <div class="pr-cta-row">
+          <a class="pr-btn pr-btn--dark" href="index.html#referenzen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            Zurück zu den Referenzen
+          </a>
+        </div>
+      </div>
+
+      <div class="pr-stage">
+        <div class="pr-devices">
+          <div class="pr-browser">
+            <div class="pr-browser-bar"><i></i><i></i><i></i><span class="pr-url">nikqi.ch</span></div>
+            <img src="img/projekt/nikqi-home-desk.webp" alt="Startseite von NIKQI Badkultur am Desktop" loading="eager" decoding="async" width="1440" height="900">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pr-facts-strip">
+      <span class="pr-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Projekt-Galerie</span>
+      <span class="pr-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Einsatzgebiet auf der Karte</span>
+      <span class="pr-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3M12 17h.01"/></svg>Häufige Fragen</span>
+      <span class="pr-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Mobile-First</span>
+    </div>
+  </div>
+</section>
+
+<!-- cuerpo -->
+<section class="pr-body">
+  <div class="pr-wrap">
+    <div class="pr-body-grid">
+      <div>
+        <p class="pr-kicker">Was wir gemacht haben</p>
+        <h2 class="pr-h2">Handwerk, das <span class="pr-coral">Vertrauen</span> schafft – mit echten Bildern.</h2>
+        <p class="pr-p">Für <strong>NIKQI Badkultur &amp; Wärme</strong> haben wir einen Auftritt entwickelt, der Qualität zeigt statt behauptet: ruhige Sand- und Grautöne, klare Typografie und vor allem <strong>echte Fotos</strong> von der Baustelle. Wer ein neues Bad plant, soll sofort sehen, was ihn erwartet.</p>
+
+        <div class="pr-feats">
+          <div class="pr-feat">
+            <span class="pr-feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.8-3.8a6 6 0 01-7.9 7.9l-6.9 6.9a2.1 2.1 0 01-3-3l6.9-6.9a6 6 0 017.9-7.9z"/></svg></span>
+            <div>
+              <h4>Leistungen klar gegliedert</h4>
+              <p>Badsanierung, Heizungsbau, Wasserschäden und Wärmepumpen – jeder Bereich mit seinen Leistungen auf einen Blick.</p>
+            </div>
+          </div>
+          <div class="pr-feat">
+            <span class="pr-feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
+            <div>
+              <h4>Echte Projekte statt Stockfotos</h4>
+              <p>Eine Galerie mit Arbeiten aus der Region zeigt Duschen, Bäder und Umbauten, wie sie wirklich geworden sind.</p>
+            </div>
+          </div>
+          <div class="pr-feat">
+            <span class="pr-feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 15h3"/></svg></span>
+            <div>
+              <h4>Der Weg zum neuen Bad</h4>
+              <p>Beratung, Planung, Ausführung, Übergabe: Der Ablauf in vier Schritten nimmt die Unsicherheit vor dem ersten Anruf.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pr-more">
+          <p class="pr-more-h">Und ausserdem</p>
+          <ul class="pr-list">
+            <li><span class="pr-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>Kundenstimmen</li>
+            <li><span class="pr-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>Karte «Wo wir tätig sind»</li>
+            <li><span class="pr-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>Häufige Fragen mit Antworten</li>
+            <li><span class="pr-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>Angebot direkt anfragen</li>
+            <li><span class="pr-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>Laufband mit den wichtigsten Stärken</li>
+            <li><span class="pr-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>Saubere Struktur für Google</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside>
+        <div class="pr-card">
+          <h3>Projekt-Steckbrief</h3>
+          <p class="pr-card-sub">Das Wichtigste auf einen Blick</p>
+          <dl>
+            <div class="pr-row"><dt>Kunde</dt><dd>NIKQI Badkultur</dd></div>
+            <div class="pr-row"><dt>Branche</dt><dd>Handwerk · Bad &amp; Heizung</dd></div>
+            <div class="pr-row"><dt>Ort</dt><dd>Sevelen</dd></div>
+            <div class="pr-row"><dt>Leistungen</dt><dd>Webdesign, Umsetzung, Bildauswahl</dd></div>
+            <div class="pr-row"><dt>Technologie</dt><dd><div class="pr-tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind&nbsp;CSS</span><span>Leaflet</span></div></dd></div>
+            <div class="pr-row"><dt>Hosting</dt><dd>Hostpoint · Schweiz</dd></div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+
+    <!-- captura grande -->
+    <div class="pr-shot">
+      <div class="pr-shot-head">
+        <span class="pr-kicker">Das Herzstück</span>
+        <h2>Unsere Projekte</h2>
+        <p>Die Galerie mit echten Arbeiten aus Sevelen und Umgebung – das stärkste Argument für ein neues Bad.</p>
+      </div>
+      <div class="pr-shot-frame">
+        <div class="pr-browser-bar"><i></i><i></i><i></i><span class="pr-url">nikqi.ch</span></div>
+        <img src="img/projekt/nikqi-feat.webp" alt="Projekt-Galerie von NIKQI mit Fotos von Badsanierungen" loading="lazy" decoding="async" width="1440" height="900">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA final -->
+<section class="pr-final">
+  <div class="pr-wrap">
+    <h2>So eine Website für Ihren Handwerksbetrieb?</h2>
+    <p>Mit Ihren echten Projekten, klaren Leistungen und einem einfachen Weg zur Anfrage – ohne Baukasten. Die erste Beratung ist kostenlos.</p>
+    <div class="pr-final-row">
+      <a class="pr-btn pr-btn--dark" href="booking.html">Projekt anfragen</a>
+      <a class="pr-btn pr-btn--ghost" href="index.html#referenzen">Mehr Referenzen ansehen</a>
+    </div>
+  </div>
+</section>
+
+<!-- pie -->
+<footer class="pr-foot">
+  <div class="pr-foot-in">
+    <span>© 2026 Lweb Schweiz · Webdesign aus der Region</span>
+    <nav>
+      <a href="index.html">Startseite</a>
+      <a href="index.html#referenzen">Referenzen</a>
+      <a href="booking.html">Kontakt</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
