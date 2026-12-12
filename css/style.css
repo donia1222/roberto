@@ -6435,7 +6435,11 @@ body.dark-mode .hx-ventana{fill:#16202f;stroke:#243448}
 body.dark-mode .hx-barra{fill:#1e2b3d}
 body.dark-mode .hx-url{fill:#16202f}
 body.dark-mode .hx-tabs text{fill:#b6c3d4}
-@media (max-width:768px){.hx{max-width:440px}}
+@media (max-width:768px){
+  /* Un pelin mas ancho que la columna de texto (12/12/2026, pedido por el):
+     al ancho del texto se veia encogido. Se come 16 px del margen de cada lado. */
+  .hx{width:calc(100% + 32px);max-width:472px;margin-left:-16px;margin-right:-16px}
+}
 @media (prefers-reduced-motion:reduce){
   .hx *{animation:none !important}
   .hx-tapa{transform:scaleX(0)}
