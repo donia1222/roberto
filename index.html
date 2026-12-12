@@ -179,7 +179,7 @@
     
     <!-- Fonts & CSS -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=202610170910">
+    <link rel="stylesheet" href="css/style.css?v=202612121400">
 <!-- Kritisches CSS: gehoert in den <head>. Stand im Body und der
      Schriftzug blitzte beim Laden kurz gross und schwarz auf. -->
 <style>
@@ -575,7 +575,7 @@ body.dark-mode #lwWelcome .lww-hi{color:#f2f7fc;}
                     <span class="g-pill"><span class="g-word" aria-label="Google"><b style="color:#4285F4">G</b><b style="color:#EA4335">o</b><b style="color:#FBBC05">o</b><b style="color:#4285F4">g</b><b style="color:#34A853">l</b><b style="color:#EA4335">e</b></span> Developer</span>
                     <span class="nx-pill">Next<i>.js</i></span>
                 </div>
-                <h1 data-i18n-html="hero.title">Aus der Region,<br><span>für die Region.</span></h1>
+                <h1 data-i18n-html="hero.title">Webdesign &amp; Apps.<br>Von Hand gemacht.<br><span>Im Rheintal.</span></h1>
                 <p class="hero-subtitle" data-i18n-html="hero.subtitle">Andere Entwickler stapeln Templates. Ich schreibe Ihren Code von Hand &mdash; damit Ihre Website wirklich Ihre ist, nicht die von hundert anderen.</p>
                 <div class="hero-buttons">
                     <a href="booking.html" class="gbcta gbcta--primary gbcta--pizarra" id="heroPriceBtn">
@@ -644,22 +644,133 @@ body.dark-mode #lwWelcome .lww-hi{color:#f2f7fc;}
                      Las dos fotos van recortadas con fondo transparente, asi
                      que el fondo lo decide la web y no la foto.
                      ===================================================== -->
-                <div class="hero-foto hero-foto--entera">
-                    <!-- 19/10/2026 · foto de los dos con su propio fondo, en vez
-                         de los dos recortes sobre un degradado. Los recortes
-                         siguen en img/ por si se vuelve atras. -->
-                    <picture>
-                        <source srcset="img/hero-andrea-roberto.webp" type="image/webp">
-                        <img class="hfo-entera" src="img/hero-andrea-roberto.jpg"
-                             alt="Andrea und Roberto von Lweb in Sevelen"
-                             width="1400" height="933" fetchpriority="high">
-                    </picture>
-                    <div class="hfo-pie">
-                        <span>
-                            <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#d52b1e"/><rect x="6" y="13" width="20" height="6" rx="1" fill="#fff"/><rect x="13" y="6" width="6" height="20" rx="1" fill="#fff"/></svg>
-                            Andrea &amp; Roberto · Sevelen
-                        </span>
-                    </div>
+                <!-- =====================================================
+                     LA ESCENA · 12/12/2026
+                     En lugar de la foto (que paso a «Wer wir sind»): lo que
+                     hacemos y donde. Detras, el Rheintal —montañas, el Rin y
+                     Sevelen, Buchs y Vaduz—; delante, una web de un cliente
+                     de verdad en el navegador y un trozo de codigo que se
+                     escribe solo. (El telefono con las apps se quito el mismo
+                     dia: sobraba, pidio el.)
+                     Todo es un SVG; las capturas son las de img/hero/.
+                     Las webs y las apps son reales y estan publicadas.
+                     ===================================================== -->
+                <div class="hx" role="img" aria-label="Websites und Apps von Lweb aus dem Rheintal">
+                <svg class="hx-svg" viewBox="0 0 600 480" aria-hidden="true" focusable="false">
+                    <defs>
+                        <linearGradient id="hxM1" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" class="hx-m1a"/><stop offset="1" class="hx-m1b"/>
+                        </linearGradient>
+                        <linearGradient id="hxM2" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" class="hx-m2a"/><stop offset="1" class="hx-m2b"/>
+                        </linearGradient>
+                        <radialGradient id="hxHalo" cx=".5" cy=".5" r=".5">
+                            <stop offset="0" stop-color="#fe6c75" stop-opacity=".28"/>
+                            <stop offset="1" stop-color="#fe6c75" stop-opacity="0"/>
+                        </radialGradient>
+                        <filter id="hxSombra" x="-20%" y="-20%" width="140%" height="150%">
+                            <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#0f1d2c" flood-opacity=".22"/>
+                        </filter>
+                        <!-- el valle se difumina por los bordes: sin cantos rectos -->
+                        <radialGradient id="hxFundeG" gradientUnits="userSpaceOnUse" cx="300" cy="120" r="300"
+                                        gradientTransform="translate(0 120) scale(1 .5) translate(0 -120)">
+                            <stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+                        </radialGradient>
+                        <mask id="hxFunde" maskUnits="userSpaceOnUse" x="-20" y="-40" width="640" height="320">
+                            <rect x="-20" y="-40" width="640" height="320" fill="url(#hxFundeG)"/>
+                        </mask>
+                        <clipPath id="hxPantallaWeb"><rect x="0" y="24" width="390" height="244" rx="0"/></clipPath>
+                                                <clipPath id="hxCodigo"><rect x="0" y="0" width="246" height="112" rx="14"/></clipPath>
+                    </defs>
+
+                    <!-- El halo de detras, arriba a la derecha -->
+                    <circle class="hx-halo" cx="440" cy="150" r="170" fill="url(#hxHalo)"/>
+
+                    <!-- EL RHEINTAL: dos cordilleras, el Rin y tres pueblos -->
+                    <g class="hx-valle" mask="url(#hxFunde)">
+                        <path class="hx-monte-atras" fill="url(#hxM1)" d="M0 150 L34 122 L62 96 L84 62 L98 70 L112 50 L132 78 L160 96 L196 112 L236 104 L262 84 L284 72 L298 82 L314 60 L330 76 L346 56 L370 86 L404 102 L440 84 L470 64 L494 80 L530 70 L566 94 L600 86 L600 172 L0 172 Z"/>
+                        <!-- nieve en las cumbres -->
+                        <g class="hx-nieve">
+                            <path d="M84 62 L98 70 L112 50 L120 62 L110 66 L100 76 L90 70 L76 74 Z"/>
+                            <path d="M284 72 L298 82 L314 60 L322 70 L314 72 L304 84 L294 80 L276 82 Z"/>
+                            <path d="M330 76 L346 56 L356 70 L346 68 L336 80 Z"/>
+                            <path d="M470 64 L494 80 L486 80 L470 74 L458 78 Z"/>
+                        </g>
+                        <path class="hx-monte-delante" fill="url(#hxM2)" d="M0 166 L48 140 L96 150 L150 128 L204 146 L262 136 L320 150 L380 132 L440 148 L500 130 L560 146 L600 138 L600 200 L0 200 Z"/>
+                        <!-- el Rin -->
+                        <path class="hx-rin-agua" d="M-10 186 C 60 172, 120 196, 190 182 S 320 168, 380 180 S 520 196, 610 172"/>
+                        <path class="hx-rin" d="M-10 186 C 60 172, 120 196, 190 182 S 320 168, 380 180 S 520 196, 610 172"/>
+                        <!-- los pueblos -->
+                        <g class="hx-pueblo hx-pueblo--chico" transform="translate(232 178)">
+                            <circle r="3.4"/><text x="0" y="-8" text-anchor="middle">Buchs</text>
+                        </g>
+                        <g class="hx-pueblo hx-pueblo--chico" transform="translate(372 170)">
+                            <circle r="3.4"/><text x="0" y="-8" text-anchor="middle">Vaduz</text>
+                        </g>
+                        <g class="hx-pin" transform="translate(118 184)">
+                            <circle class="hx-pin-onda" r="6"/>
+                            <path class="hx-pin-gota" d="M0 0 C -7 -9 -9 -13 -9 -17 A 9 9 0 1 1 9 -17 C 9 -13 7 -9 0 0 Z"/>
+                            <circle cx="0" cy="-17" r="3.2" fill="#fff"/>
+                        </g>
+                        <g class="hx-chip" transform="translate(132 146)">
+                            <rect x="0" y="-11" width="70" height="22" rx="11"/>
+                            <rect x="8" y="-5" width="10" height="10" rx="2" fill="#d52b1e"/>
+                            <rect x="11.8" y="-3.2" width="2.4" height="6.4" fill="#fff"/>
+                            <rect x="9.8" y="-1.2" width="6.4" height="2.4" fill="#fff"/>
+                            <text x="24" y="4">Sevelen</text>
+                        </g>
+                    </g>
+
+                    <!-- EL NAVEGADOR con webs de clientes -->
+                    <g class="hx-flota hx-flota--1">
+                    <g transform="translate(86 182) scale(1.1)" filter="url(#hxSombra)">
+                        <rect class="hx-ventana" x="0" y="0" width="390" height="268" rx="14"/>
+                        <g clip-path="url(#hxPantallaWeb)">
+                            <image class="hx-web hx-web--1" href="img/hero/web-bouquet.webp" x="0" y="24" width="390" height="244" preserveAspectRatio="xMidYMin slice"/>
+                            <image class="hx-web hx-web--2" href="img/hero/web-flink.webp"  x="0" y="24" width="390" height="244" preserveAspectRatio="xMidYMin slice"/>
+                            <image class="hx-web hx-web--3" href="img/hero/web-braidz.webp" x="0" y="24" width="390" height="244" preserveAspectRatio="xMidYMin slice"/>
+                            <image class="hx-web hx-web--4" href="img/hero/web-nikqi.webp"  x="0" y="24" width="390" height="244" preserveAspectRatio="xMidYMin slice"/>
+                            <image class="hx-web hx-web--5" href="img/hero/web-usfh.webp"   x="0" y="24" width="390" height="244" preserveAspectRatio="xMidYMin slice"/>
+                        </g>
+                        <path class="hx-barra" d="M14 0 H376 A14 14 0 0 1 390 14 V24 H0 V14 A14 14 0 0 1 14 0 Z"/>
+                        <circle cx="14" cy="12" r="3.6" fill="#ff5f57"/>
+                        <circle cx="26" cy="12" r="3.6" fill="#febc2e"/>
+                        <circle cx="38" cy="12" r="3.6" fill="#28c840"/>
+                        <rect class="hx-url" x="120" y="5" width="150" height="14" rx="7"/>
+                        <g class="hx-tabs" font-size="8.5" font-weight="700" text-anchor="middle">
+                            <text class="hx-web hx-web--1" x="195" y="15">Bouquet Mediterraneo · Sevelen</text>
+                            <text class="hx-web hx-web--2" x="195" y="15">Flink Sauber · Vaduz</text>
+                            <text class="hx-web hx-web--3" x="195" y="15">Braidz'n Tips · Vaduz</text>
+                            <text class="hx-web hx-web--4" x="195" y="15">Nikqi · Sevelen</text>
+                            <text class="hx-web hx-web--5" x="195" y="15">US Fishing &amp; Hunting</text>
+                        </g>
+                    </g>
+                    </g>
+
+                    <!-- EL CODIGO, que se escribe solo -->
+                    <g class="hx-flota hx-flota--4">
+                    <g transform="translate(30 366)" filter="url(#hxSombra)">
+                        <rect class="hx-codigo" x="0" y="0" width="246" height="112" rx="14"/>
+                        <g clip-path="url(#hxCodigo)">
+                            <rect x="0" y="0" width="246" height="20" fill="#ffffff" fill-opacity=".05"/>
+                            <circle cx="13" cy="10" r="3" fill="#ff5f57"/><circle cx="23" cy="10" r="3" fill="#febc2e"/><circle cx="33" cy="10" r="3" fill="#28c840"/>
+                            <text class="hx-fichero" x="123" y="13.5" text-anchor="middle">Website.tsx</text>
+                            <g class="hx-lineas">
+                                <text class="hx-linea hx-linea--1" x="14" y="40"><tspan class="hx-c-pun">&lt;</tspan><tspan class="hx-c-tag">Website</tspan></text>
+                                <text class="hx-linea hx-linea--2" x="28" y="58"><tspan class="hx-c-atr">ort</tspan><tspan class="hx-c-pun">=</tspan><tspan class="hx-c-str">"Sevelen"</tspan></text>
+                                <text class="hx-linea hx-linea--3" x="28" y="76"><tspan class="hx-c-atr">apps</tspan><tspan class="hx-c-pun">={[</tspan><tspan class="hx-c-str">"iOS"</tspan><tspan class="hx-c-pun">, </tspan><tspan class="hx-c-str">"Android"</tspan><tspan class="hx-c-pun">]}</tspan></text>
+                                <text class="hx-linea hx-linea--4" x="28" y="94"><tspan class="hx-c-atr">vonHand</tspan><tspan class="hx-c-pun"> /&gt;</tspan></text>
+                            </g>
+                            <!-- tapas que se retiran: asi parece que se escribe -->
+                            <rect class="hx-tapa hx-tapa--1" x="12" y="29" width="230" height="16"/>
+                            <rect class="hx-tapa hx-tapa--2" x="12" y="47" width="230" height="16"/>
+                            <rect class="hx-tapa hx-tapa--3" x="12" y="65" width="230" height="16"/>
+                            <rect class="hx-tapa hx-tapa--4" x="12" y="83" width="230" height="16"/>
+                            <g class="hx-cursor-g"><rect class="hx-cursor" x="96" y="85" width="6" height="13" rx="1"/></g>
+                        </g>
+                    </g>
+                    </g>
+                </svg>
                 </div>
 
                 <div class="hero-anim oculto">
@@ -4222,7 +4333,28 @@ function expandBranchen(btn){
                 </a>
             </div>
             <div class="about-image about-team">
-                <figure class="about-team-panel">
+                <!-- 12/12/2026 · la foto de los dos, que antes estaba en el hero,
+                     tal cual. Las dos fotos sueltas de antes siguen aqui
+                     debajo, escondidas (.about-team-panel con display:none). -->
+                <div class="hero-foto hero-foto--entera about-foto">
+                    <!-- 19/10/2026 · foto de los dos con su propio fondo, en vez
+                         de los dos recortes sobre un degradado. Los recortes
+                         siguen en img/ por si se vuelve atras. -->
+                    <picture>
+                        <source srcset="img/hero-andrea-roberto.webp" type="image/webp">
+                        <img class="hfo-entera" src="img/hero-andrea-roberto.jpg"
+                             alt="Andrea und Roberto von Lweb in Sevelen"
+                             width="1400" height="933" loading="lazy" decoding="async">
+                    </picture>
+                    <div class="hfo-pie">
+                        <span>
+                            <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#d52b1e"/><rect x="6" y="13" width="20" height="6" rx="1" fill="#fff"/><rect x="13" y="6" width="6" height="20" rx="1" fill="#fff"/></svg>
+                            Andrea &amp; Roberto · Sevelen
+                        </span>
+                    </div>
+                </div>
+
+                <figure class="about-team-panel" style="display:none">
                     <span class="about-team-seam" aria-hidden="true"><span class="about-team-amp">&amp;</span></span>
                     <div class="about-team-half">
                         <img class="about-team-photo about-team-photo--andrea" src="img/andrea-circle.jpg" alt="Andrea Salvador, B&uuml;ro und Kundenkontakt bei Lweb in Sevelen" loading="lazy" decoding="async">
@@ -5803,7 +5935,7 @@ function askFromList(q){
 </div>
 
 <!-- 23/11/2026: aviso de cookies quitado: la web ya no pone ninguna cookie (sin Meta Pixel ni Google Analytics). -->
-<script src="js/translations.js?v=202611301200"></script>
+<script src="js/translations.js?v=202612121130"></script>
 <script src="js/booking-modal.js?v=202608181346"></script>
 <script>
 /* Next.js: la animación arranca al entrar en pantalla (23/11/2026). */
@@ -5812,6 +5944,7 @@ function askFromList(q){
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){b.classList.add('nx-on');io.disconnect();}});},{threshold:.3});io.observe(b);})();
 </script>
 <script src="js/main.js?v=202611240130"></script>
+<script src="js/rot-scroll.js?v=202612121300"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script>
 (function(){

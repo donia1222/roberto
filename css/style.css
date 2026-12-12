@@ -950,6 +950,12 @@ body.dark-mode .vcard-modal-download:hover { background: var(--begonia500); }
 .hero-content { max-width: 600px; }
 .hero-content h1 { color: var(--pizarra); margin-bottom: 24px; }
 .hero-content h1 span { color: var(--begonia400); }
+/* Titular de 3 lineas (12/12/2026): en moviles estrechos (360 px) se partia
+   en 4-5. La linea mas larga mide ~9.5 veces el tamano de letra; el hueco es
+   el ancho de pantalla menos 48 px. A 390 px y mas, sigue en 36. */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: min(36px, calc((100vw - 48px) / 9.6)); }
+}
 .hero-badge {
     display: inline-flex;
     align-items: center;
@@ -6347,4 +6353,92 @@ body.menu-sheet.dark-mode .pm-tile { fill: #1d2a3d; }
     .about-team-name { font-size: 14px; }
     .about-team-role { font-size: 11px; }
     .about-team-amp { width: 40px; height: 40px; margin: -20px 0 0 -20px; font-size: 22px; }
+}
+
+/* El rojo de los titulos se pinta con el scroll (12/12/2026, js/rot-scroll.js).
+   La palabra lleva un degradado de dos mitades (rojo | color del titulo) del
+   doble de ancho; al bajar se desliza y el rojo la recorre. */
+.rt-an {
+    background-image: linear-gradient(90deg, currentColor 0 46%, var(--rt-b, #2d3748) 54% 100%);
+    background-size: 220% 100%;
+    background-position: 100% 0;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+/* El avance lo pone el script segun el scroll (style.backgroundPosition).
+   Una transicion cortita solo para suavizar los saltos de la rueda del raton. */
+.rt-an { transition: background-position .12s linear; }
+
+/* ===== LA ESCENA DEL HERO · 12/12/2026 =====================================
+   El Rheintal detras, y delante una web y el codigo. Un solo SVG
+   (index.html, .hx). Las capturas, en img/hero/. La foto de los dos paso a
+   «Wer wir sind». Con «reducir movimiento» todo queda quieto y completo.
+   ========================================================================= */
+.hx{position:relative;width:100%;max-width:600px;aspect-ratio:600/480;margin:0 auto;}
+.hx-svg{display:block;width:100%;height:100%;overflow:visible;
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;}
+.hx-m1a{stop-color:#e2e9f2}.hx-m1b{stop-color:#f3f6fa}
+.hx-m2a{stop-color:#c6d3e2}.hx-m2b{stop-color:#e8eef5}
+.hx-nieve path{fill:#fff;opacity:.95}
+.hx-rin-agua{fill:none;stroke:#a9c9e8;stroke-width:6;stroke-linecap:round}
+.hx-rin{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:4 9;
+  animation:hxRio 2.2s linear infinite}
+@keyframes hxRio{to{stroke-dashoffset:-26}}
+.hx-pueblo circle{fill:#6b7d99}
+.hx-pueblo text{font-size:9px;font-weight:700;fill:#6b7d99;letter-spacing:.02em}
+.hx-pin-gota{fill:var(--begonia400,#fe6c75)}
+.hx-pin-onda{fill:var(--begonia400,#fe6c75);opacity:.45;transform-box:fill-box;transform-origin:center;
+  animation:hxOnda 2.4s ease-out infinite}
+@keyframes hxOnda{0%{transform:scale(.6);opacity:.5}100%{transform:scale(3.2);opacity:0}}
+.hx-chip rect:first-child{fill:#fff;stroke:#dfe6ef;stroke-width:1}
+.hx-chip text{font-size:10px;font-weight:700;fill:#22303f}
+.hx-ventana{fill:#fff;stroke:#dfe6ef;stroke-width:1}
+.hx-barra{fill:#eef2f7}
+.hx-url{fill:#fff}
+.hx-tabs text{fill:#475569}
+.hx-codigo{fill:#18212e}
+.hx-fichero{font-size:8.5px;font-weight:700;fill:#8b98aa}
+.hx-linea{font-family:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;font-weight:600}
+.hx-c-tag{fill:#ff7b85}.hx-c-atr{fill:#8fd3ff}.hx-c-str{fill:#b8e28a}.hx-c-pun{fill:#8b98aa}
+.hx-tapa{fill:#18212e;transform-box:fill-box;transform-origin:100% 50%;
+  animation:hxTeclea 11s infinite both}
+.hx-tapa--1{animation-delay:.4s;animation-timing-function:steps(9,end)}
+.hx-tapa--2{animation-delay:1.2s;animation-timing-function:steps(14,end)}
+.hx-tapa--3{animation-delay:2.1s;animation-timing-function:steps(24,end)}
+.hx-tapa--4{animation-delay:3.3s;animation-timing-function:steps(12,end)}
+@keyframes hxTeclea{0%{transform:scaleX(1)}7%{transform:scaleX(0)}88%{transform:scaleX(0)}92%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+.hx-cursor{fill:#ff7b85;animation:hxParpadeo 1s steps(1) infinite}
+@keyframes hxParpadeo{50%{opacity:0}}
+/* el cursor solo aparece cuando se ha escrito la ultima linea */
+.hx-cursor-g{animation:hxCursorVis 11s infinite both}
+@keyframes hxCursorVis{0%,36%{opacity:0}37%,87%{opacity:1}88%,100%{opacity:0}}
+/* Las webs y las apps se van turnando */
+.hx-web{opacity:0;animation:hxCiclo 20s infinite both}
+.hx-web--1{animation-delay:-.6s}.hx-web--2{animation-delay:3.4s}.hx-web--3{animation-delay:7.4s}.hx-web--4{animation-delay:11.4s}.hx-web--5{animation-delay:15.4s}
+@keyframes hxCiclo{0%{opacity:0}3%{opacity:1}20%{opacity:1}23%{opacity:0}100%{opacity:0}}
+/* Todo flota un poco, cada cosa a su ritmo */
+.hx-flota{animation:hxFlota 8s ease-in-out infinite}
+.hx-flota--4{animation-duration:10s;animation-delay:-5s}
+@keyframes hxFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+/* Modo oscuro */
+body.dark-mode .hx-m1a{stop-color:#1c2939}body.dark-mode .hx-m1b{stop-color:#121c2a}
+body.dark-mode .hx-m2a{stop-color:#26364b}body.dark-mode .hx-m2b{stop-color:#172334}
+body.dark-mode .hx-nieve path{fill:#c9d6e6;opacity:.55}
+body.dark-mode .hx-rin-agua{stroke:#2f4f72}
+body.dark-mode .hx-pueblo circle{fill:#8da0b9}
+body.dark-mode .hx-pueblo text{fill:#8da0b9}
+body.dark-mode .hx-chip rect:first-child{fill:#16202f;stroke:#243448}
+body.dark-mode .hx-chip text{fill:#eef3f9}
+body.dark-mode .hx-ventana{fill:#16202f;stroke:#243448}
+body.dark-mode .hx-barra{fill:#1e2b3d}
+body.dark-mode .hx-url{fill:#16202f}
+body.dark-mode .hx-tabs text{fill:#b6c3d4}
+@media (max-width:768px){.hx{max-width:440px}}
+@media (prefers-reduced-motion:reduce){
+  .hx *{animation:none !important}
+  .hx-tapa{transform:scaleX(0)}
+  .hx-web--1{opacity:1}
+  .hx-cursor-g{opacity:1}
 }
