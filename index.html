@@ -591,7 +591,7 @@ body.dark-mode #lwWelcome .lww-hi{color:#f2f7fc;}
                     <a href="#testimonials" class="testi-google hero-why-btn hero-google" aria-label="Zu den Bewertungen">
                         <svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.5 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC04" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.5 0 20.1 0 24s1 7.5 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.3 0 11.7-2.1 15.6-5.7l-7.6-5.9c-2.1 1.4-4.8 2.3-8 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
                         <span class="nota">5,0</span>
-                        <span class="estrellas"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+                        <span class="hg-col"><span class="estrellas"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="hg-exc" data-i18n="testi.exc">Hervorragend</span></span>
                         <span class="cuenta"><u data-i18n="testi.google">Bewertungen auf Google</u></span>
                     </a>
                 </div>
@@ -5074,6 +5074,10 @@ function expandBranchen(btn){
 .hero-google .g { width:26px; height:26px; }
 .hero-google .nota { font-size:21px; }
 .hero-google .estrellas svg { width:14px; height:14px; }
+/* 17/12/2026: «Hervorragend» debajo de las estrellas, dentro del sello (lo pidio el). */
+.hero-google .hg-col { display:flex; flex-direction:column; align-items:flex-start; gap:3px; line-height:1; }
+.hero-google .hg-exc { font-size:12px; font-weight:700; letter-spacing:0.02em; color:var(--gunpowder600,#4b5563); }
+body.dark-mode .hero-google .hg-exc { color:rgba(255,255,255,0.75); }
 .hero-google .cuenta { font-size:13px; }
 @media(max-width:1200px){
   /* Entre 860 y 1200 la columna de texto es estrecha: solo nota y estrellas. */
@@ -5955,7 +5959,7 @@ function askFromList(q){
 </div>
 
 <!-- 23/11/2026: aviso de cookies quitado: la web ya no pone ninguna cookie (sin Meta Pixel ni Google Analytics). -->
-<script src="js/translations.js?v=202612121130"></script>
+<script src="js/translations.js?v=202612171000"></script>
 <script src="js/booking-modal.js?v=202608181346"></script>
 <script>
 /* Next.js: la animación arranca al entrar en pantalla (23/11/2026). */
